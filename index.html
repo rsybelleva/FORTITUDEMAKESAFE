@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fortitude Roofing — Make Safe Report</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =========================================================
+     APP HEADER
+========================================================= -->
+<header class="app-header">
+  <div class="app-header__brand">
+    <img src="assets/fortitude-logo.png" alt="Fortitude Roofing" class="app-header__logo">
+    <div>
+      <h1>Make Safe Report Builder</h1>
+      <p>Fill in the form below, then generate a print-ready PDF.</p>
+    </div>
+  </div>
+  <div class="app-header__actions">
+    <button type="button" id="btnSaveDraft" class="btn btn--ghost">Save Draft</button>
+    <button type="button" id="btnLoadDraft" class="btn btn--ghost">Load Draft</button>
+    <button type="button" id="btnClearForm" class="btn btn--ghost btn--danger">Clear Form</button>
+    <button type="button" id="btnGeneratePdf" class="btn btn--primary">Generate PDF</button>
+  </div>
+</header>
+
+<!-- =========================================================
+     FORM (data entry — not printed)
+========================================================= -->
+<main class="form-wrap no-print">
+  <form id="reportForm">
+
+    <!-- ---------- Report For ---------- -->
+    <fieldset class="card">
+      <legend>Report For</legend>
+      <div class="grid grid--2">
+        <label>Property Address
+          <input type="text" id="propertyAddress" placeholder="e.g. 35 Bunya Street, Maleny QLD 4552">
+        </label>
+        <label>Insurance Brand
+          <input type="text" id="brand" placeholder="e.g. Apia">
+        </label>
+        <label>Claim No.
+          <input type="text" id="claimNo">
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- ---------- Prepared By ---------- -->
+    <fieldset class="card">
+      <legend>Prepared By</legend>
+      <div class="grid grid--2">
+        <label>Builder
+          <input type="text" id="builder" value="Fortitude Roofing">
+        </label>
+        <label>Job / PO No.
+          <input type="text" id="jobNo">
+        </label>
+        <label>Supervisor Name
+          <input type="text" id="supervisorName">
+        </label>
+        <label>Supervisor Phone
+          <input type="text" id="supervisorPhone">
+        </label>
+        <label>Supervisor Email
+          <input type="email" id="supervisorEmail">
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- ---------- Suppliers ---------- -->
+    <fieldset class="card">
+      <legend>Suppliers</legend>
+      <p class="hint">Add any suppliers engaged for this job. Click "Add Supplier" for another row.</p>
+      <div id="suppliersList" class="repeat-list"></div>
+      <button type="button" id="btnAddSupplier" class="btn btn--ghost btn--small">+ Add Supplier</button>
+    </fieldset>
+
+    <!-- ---------- Site Details ---------- -->
+    <fieldset class="card">
+      <legend>Site Details</legend>
+      <div class="grid grid--2">
+        <label>Met on Site With
+          <input type="text" id="metOnSite">
+        </label>
+        <label>Attended By — Name
+          <input type="text" id="attendedByName">
+        </label>
+        <label>Date Attended
+          <input type="date" id="attendedDate">
+        </label>
+        <label>Design Type
+          <select id="designType">
+            <option value="">— Select —</option>
+            <option>Lowset</option>
+            <option>Highset</option>
+            <option>Split Level</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Property Type
+          <select id="propertyType">
+            <option value="">— Select —</option>
+            <option>Dwelling</option>
+            <option>Unit</option>
+            <option>Townhouse</option>
+            <option>Commercial</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Number of Floors
+          <input type="number" id="numFloors" min="0">
+        </label>
+        <label>Approximate Age of Property (years)
+          <input type="number" id="propertyAge" min="0">
+        </label>
+        <label>Cladding Type
+          <input type="text" id="claddingType" placeholder="e.g. Timber weatherboard">
+        </label>
+        <label>Approximate Floor Area (m²)
+          <input type="number" id="floorArea" min="0">
+        </label>
+      </div>
+
+      <div class="check-group">
+        <p class="check-group__label">Property Condition</p>
+        <label class="radio"><input type="radio" name="propertyCondition" value="Excellent"> Excellent</label>
+        <label class="radio"><input type="radio" name="propertyCondition" value="Good"> Good</label>
+        <label class="radio"><input type="radio" name="propertyCondition" value="Average"> Average</label>
+        <label class="radio"><input type="radio" name="propertyCondition" value="Poor"> Poor</label>
+      </div>
+    </fieldset>
+
+    <!-- ---------- Safety / Hazard Advice ---------- -->
+    <fieldset class="card">
+      <legend>Safety / Hazard Advice</legend>
+
+      <div class="check-group">
+        <p class="check-group__label">Potential Asbestos Exposure</p>
+        <label class="radio"><input type="radio" name="asbestos" value="Yes"> Yes</label>
+        <label class="radio"><input type="radio" name="asbestos" value="No"> No</label>
+      </div>
+
+      <div class="check-group">
+        <p class="check-group__label">Structural Damage</p>
+        <label class="radio"><input type="radio" name="structuralDamage" value="Yes"> Yes</label>
+        <label class="radio"><input type="radio" name="structuralDamage" value="No"> No</label>
+      </div>
+
+      <div class="check-group">
+        <p class="check-group__label">Exposed Electrical Wires</p>
+        <label class="radio"><input type="radio" name="exposedWires" value="Yes"> Yes</label>
+        <label class="radio"><input type="radio" name="exposedWires" value="No"> No</label>
+      </div>
+
+      <div class="check-group">
+        <p class="check-group__label">Mould</p>
+        <label class="radio"><input type="radio" name="mould" value="Yes"> Yes</label>
+        <label class="radio"><input type="radio" name="mould" value="No"> No</label>
+      </div>
+
+      <label class="grid--1">Other
+        <input type="text" id="safetyOther">
+      </label>
+    </fieldset>
+
+    <!-- ---------- Point of Entry and Causation ---------- -->
+    <fieldset class="card">
+      <legend>Point of Entry and Causation</legend>
+      <div class="grid grid--1">
+        <label>Causation
+          <textarea id="causation" rows="2"></textarea>
+        </label>
+        <label>Resultant Damage
+          <textarea id="resultantDamage" rows="2"></textarea>
+        </label>
+        <label>Rectification
+          <textarea id="rectification" rows="2"></textarea>
+        </label>
+      </div>
+
+      <div class="photo-field" data-field="damagePhotos">
+        <p class="photo-field__label">Add Photos of Damage</p>
+        <input type="file" accept="image/*" class="photo-input" data-target="damagePhotos" multiple>
+        <div class="photo-preview" id="preview-damagePhotos"></div>
+      </div>
+    </fieldset>
+
+    <!-- ---------- Make Safe Completion Photos ---------- -->
+    <fieldset class="card">
+      <legend>Make Safe Completion</legend>
+      <div class="photo-field" data-field="completionPhotos">
+        <p class="photo-field__label">Add Photos of Make Safe Completion</p>
+        <input type="file" accept="image/*" class="photo-input" data-target="completionPhotos" multiple>
+        <div class="photo-preview" id="preview-completionPhotos"></div>
+      </div>
+    </fieldset>
+
+    <!-- ---------- Trades Required ---------- -->
+    <fieldset class="card">
+      <legend>Trades Required to Complete Make Safe</legend>
+      <p class="check-group__label">Please tick/select trades required to complete make safe:</p>
+      <div class="check-group check-group--stacked">
+        <label class="checkbox"><input type="checkbox" name="trades" value="Asbestos Specialist"> Asbestos Specialist</label>
+        <label class="checkbox"><input type="checkbox" name="trades" value="Arborist"> Arborist</label>
+        <label class="checkbox"><input type="checkbox" name="trades" value="Builders Labourer"> Builders Labourer</label>
+        <label class="checkbox"><input type="checkbox" name="trades" value="Carpenters"> Carpenters</label>
+        <label class="checkbox"><input type="checkbox" name="trades" value="Electrician"> Electrician</label>
+        <label class="checkbox"><input type="checkbox" name="trades" value="Glazier"> Glazier</label>
+        <label class="checkbox"><input type="checkbox" name="trades" value="Hire Company"> Hire Company</label>
+        <label class="checkbox"><input type="checkbox" name="trades" value="Locksmith"> Locksmith</label>
+        <label class="checkbox"><input type="checkbox" name="trades" value="Restoration"> Restoration</label>
+        <label class="checkbox"><input type="checkbox" name="trades" value="Roofers"> Roofers</label>
+        <label class="checkbox"><input type="checkbox" name="trades" value="Plumber"> Plumber</label>
+        <label class="checkbox"><input type="checkbox" name="trades" value="Cabinet Maker"> Cabinet Maker</label>
+      </div>
+
+      <label class="grid--1">List Materials Used from Stock
+        <textarea id="materialsUsed" rows="3"></textarea>
+      </label>
+    </fieldset>
+
+    <!-- ---------- Sign-Off ---------- -->
+    <fieldset class="card">
+      <legend>Inspector Sign-Off</legend>
+      <div class="grid grid--2">
+        <label>Inspector Name
+          <input type="text" id="inspectorName">
+        </label>
+        <label>Date
+          <input type="date" id="signatureDate">
+        </label>
+      </div>
+      <div class="signature-field">
+        <p class="photo-field__label">Signature <span class="hint">(draw with mouse, finger or stylus)</span></p>
+        <canvas id="signaturePad" width="600" height="180"></canvas>
+        <div class="signature-field__actions">
+          <button type="button" id="btnClearSignature" class="btn btn--ghost btn--small">Clear Signature</button>
+        </div>
+      </div>
+    </fieldset>
+
+  </form>
+</main>
+
+<!-- =========================================================
+     PRINT VIEW (built dynamically by script.js, only visible
+     when printing / generating the PDF)
+========================================================= -->
+<div id="printView" class="print-view"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
